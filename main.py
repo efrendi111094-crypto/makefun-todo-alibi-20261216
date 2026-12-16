@@ -37,6 +37,8 @@ def validate(text: str) -> None:
         raise ValueError(f"gate: {len(text)} chars, need {MIN_CHARS}-{MAX_CHARS}")
     if not text.strip():
         raise ValueError("gate: text is only white space")
+    if text != text.strip() or "\t" in text:
+        raise ValueError("gate: no leading/trailing space or tabs allowed")
     if "\n" in text:
         raise ValueError("brief: the alibi must be one line")
     # On subject: an agent's excuse for its own stale 2024 TODO.
